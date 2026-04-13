@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UFTC — Urban Fitout Trading & Contracting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --crimson: #8B0A3D; --crimson-dark: #5a0628; --blush: #f0d0dc; --off-white: #faf8f5; --charcoal: #1a1a1a; --mid-gray: #555; --light-gray: #e8e4df; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--off-white); color: var(--charcoal); overflow-x: hidden; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(250,248,245,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--light-gray); display: flex; align-items: center; justify-content: space-between; padding: 1rem 2.5rem; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--crimson); letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--mid-gray); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--crimson); }
+    .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--charcoal); border-radius: 2px; }
+    .hero { min-height: 92vh; background: var(--crimson-dark); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; position: relative; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(255,255,255,0.02) 60px, rgba(255,255,255,0.02) 61px); }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3rem 8rem 4rem; z-index: 1; }
+    .hero-tag { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.9); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2rem; margin-bottom: 2rem; width: fit-content; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem); font-weight: 900; color: #fff; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero h1 em { color: var(--blush); font-style: italic; }
+    .hero-desc { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.7; max-width: 420px; margin-bottom: 2.5rem; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: #fff; color: var(--crimson-dark); border: none; padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; border-radius: 4px; letter-spacing: 0.05em; transition: all 0.2s; text-decoration: none; display: inline-block; }
+    .btn-primary:hover { background: var(--blush); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 400; cursor: pointer; border-radius: 4px; transition: all 0.2s; text-decoration: none; display: inline-block; }
+    .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; padding: 3rem; }
+    .hex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; transform: rotate(-5deg) scale(0.95); }
+    .hex-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 1.5rem 1.25rem; transition: all 0.3s; }
+    .hex-card:hover { background: rgba(255,255,255,0.14); }
+    .hex-card .icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; margin-bottom: 0.75rem; }
+    .hex-card h4 { color: #fff; font-size: 0.85rem; font-weight: 500; margin-bottom: 0.25rem; }
+    .hex-card p { color: rgba(255,255,255,0.5); font-size: 0.75rem; line-height: 1.4; }
+    .hero-stats { position: absolute; bottom: 2.5rem; left: 4rem; display: flex; gap: 2.5rem; z-index: 1; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #fff; }
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.05em; text-transform: uppercase; }
+    section { padding: 5rem 4rem; }
+    .section-tag { font-size: 0.75rem; color: var(--crimson); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.75rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; color: var(--charcoal); line-height: 1.2; margin-bottom: 1.5rem; }
+    .section-body { color: var(--mid-gray); line-height: 1.8; font-size: 0.95rem; max-width: 620px; }
+    .divider { width: 48px; height: 3px; background: var(--crimson); margin: 1.25rem 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+    .about-quote { border-left: 3px solid var(--crimson); padding-left: 1.5rem; margin: 2rem 0; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--charcoal); font-style: italic; line-height: 1.6; }
+    .info-row { display: flex; justify-content: space-between; padding: 0.9rem 0; border-bottom: 1px solid var(--light-gray); font-size: 0.9rem; gap: 1rem; }
+    .info-row:first-child { border-top: 1px solid var(--light-gray); }
+    .info-label { color: var(--mid-gray); white-space: nowrap; }
+    .info-val { color: var(--charcoal); font-weight: 500; text-align: right; }
+    .values-section { background: var(--crimson-dark); }
+    .values-section .section-title { color: #fff; }
+    .values-section .section-tag { color: var(--blush); }
+    .values-section .divider { background: var(--blush); }
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .value-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 2rem 1.5rem; transition: all 0.3s; }
+    .value-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); transform: translateY(-3px); }
+    .value-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: rgba(255,255,255,0.15); line-height: 1; margin-bottom: 0.5rem; }
+    .value-title { color: #fff; font-size: 0.95rem; font-weight: 500; margin-bottom: 0.75rem; }
+    .value-desc { color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.6; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1px; background: var(--light-gray); border: 1px solid var(--light-gray); border-radius: 12px; overflow: hidden; margin-top: 3rem; }
+    .service-item { background: var(--off-white); padding: 1.75rem 1.5rem; transition: background 0.2s; }
+    .service-item:hover { background: var(--blush); }
+    .service-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); margin-bottom: 1rem; }
+    .service-name { font-size: 0.9rem; font-weight: 500; color: var(--charcoal); line-height: 1.4; }
+    .projects-section { background: #f3eff0; }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+    .project-card { background: #fff; border-radius: 12px; padding: 2rem; border: 1px solid var(--light-gray); transition: all 0.25s; position: relative; overflow: hidden; }
+    .project-card::before { content: ''; position: absolute; left: 0; top: 0; width: 4px; height: 100%; background: var(--crimson); transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s; }
+    .project-card:hover::before { transform: scaleY(1); }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .project-location { font-size: 0.75rem; color: var(--crimson); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .project-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--charcoal); line-height: 1.3; }
+    .project-type { font-size: 0.8rem; color: var(--mid-gray); margin-top: 0.5rem; }
+    .contact-section { background: var(--charcoal); }
+    .contact-section .section-title { color: #fff; }
+    .contact-section .section-tag { color: var(--blush); }
+    .contact-section .divider { background: var(--blush); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 3rem; align-items: start; }
+    .contact-info-block { margin-bottom: 2rem; }
+    .contact-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .contact-value { color: #fff; font-size: 0.95rem; }
+    .contact-value a { color: var(--blush); text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+    .contact-motto { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: rgba(255,255,255,0.12); line-height: 1.4; font-style: italic; }
+    footer { background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.08); padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; color: rgba(255,255,255,0.4); font-size: 1rem; }
+    .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 58px; left: 0; right: 0; background: var(--off-white); padding: 1.5rem 2rem; border-bottom: 1px solid var(--light-gray); gap: 1.25rem; z-index: 99; }
+      .nav-links.open { display: flex; }
+      .nav-hamburger { display: flex; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-content { padding: 4rem 1.5rem 2rem; }
+      .hero-visual { display: none; }
+      .hero-stats { position: static; padding: 2rem 1.5rem 3rem; flex-wrap: wrap; gap: 1.5rem; }
+      section { padding: 3.5rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-motto { display: none; }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">UFTC</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#values">Values</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">Qatar's Premier Fit-Out Contractor</div>
+    <h1>Engineering <em>Your Dreams</em> Into Reality</h1>
+    <p class="hero-desc">Urban Fitout Trading &amp; Contracting delivers end-to-end interior fit-out and MEP solutions with uncompromising quality, precision, and professionalism across Qatar.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Our Projects</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hex-grid">
+      <div class="hex-card"><div class="icon">&#127963;</div><h4>Interior Design</h4><p>Full interior architectural services from concept to completion</p></div>
+      <div class="hex-card"><div class="icon">&#9889;</div><h4>MEP Solutions</h4><p>In-house mechanical, electrical &amp; plumbing division</p></div>
+      <div class="hex-card"><div class="icon">&#127959;</div><h4>Fit-Out Works</h4><p>Turnkey execution with approved materials &amp; craftsmanship</p></div>
+      <div class="hex-card"><div class="icon">&#128295;</div><h4>Maintenance</h4><p>Annual maintenance contracts for long-term value</p></div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Flagship Projects</div></div>
+    <div class="stat"><div class="stat-num">14</div><div class="stat-label">Services Offered</div></div>
+    <div class="stat"><div class="stat-num">Qatar</div><div class="stat-label">Based &amp; Operating</div></div>
+  </div>
+</section>
+<section id="about">
+  <div class="section-tag">Who We Are</div>
+  <h2 class="section-title">A Growing Force in Qatar's Interior Industry</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div>
+      <p class="section-body">Urban Fitout Trading &amp; Contracting is one of Qatar's growing contractors specializing in Interior Designing and Fit Out. We are primarily engaged in the enhancement of Interior Design delivered on an assignment-wise and turnkey basis, with an in-house MEP division supporting every project.</p>
+      <blockquote class="about-quote">"Our success lies in our dedicated team of qualified and experienced engineers, familiar with the latest technology and managerial techniques — from conception to final delivery."</blockquote>
+      <p class="section-body">We have earned distinction from internationally renowned Consultants, Architects and Clients for excellent workmanship, superior quality of material, and a keen sense of time and cost management.</p>
+    </div>
+    <div>
+      <div class="info-row"><span class="info-label">Company</span><span class="info-val">Urban Fitout Trading &amp; Contracting</span></div>
+      <div class="info-row"><span class="info-label">Abbreviation</span><span class="info-val">UFTC</span></div>
+      <div class="info-row"><span class="info-label">Specialization</span><span class="info-val">Interior Design &amp; Fit-Out</span></div>
+      <div class="info-row"><span class="info-label">Division</span><span class="info-val">In-house MEP</span></div>
+      <div class="info-row"><span class="info-label">Location</span><span class="info-val">Doha, Qatar</span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val">info@uftcqa.com</span></div>
+      <div class="info-row"><span class="info-label">Phone 1</span><span class="info-val">+974 6626 6368</span></div>
+      <div class="info-row"><span class="info-label">Phone 2</span><span class="info-val">+974 6688 4629</span></div>
+    </div>
+  </div>
+</section>
+<section class="values-section" id="values">
+  <div class="section-tag">Our Principles</div>
+  <h2 class="section-title">Core Values</h2>
+  <div class="divider"></div>
+  <div class="values-grid">
+    <div class="value-card"><div class="value-num">01</div><div class="value-title">Client Satisfaction First</div><div class="value-desc">Our clients are at the center of everything we do. We strive to exceed expectations through flawless execution, responsive service, and lasting value.</div></div>
+    <div class="value-card"><div class="value-num">02</div><div class="value-title">Quality Without Compromise</div><div class="value-desc">We adhere strictly to specifications, approved materials, and industry best practices to ensure excellence in every detail of our work.</div></div>
+    <div class="value-card"><div class="value-num">03</div><div class="value-title">Professional Excellence</div><div class="value-desc">We conduct our business with honesty, fairness, and accountability, building long-term relationships based on trust.</div></div>
+    <div class="value-card"><div class="value-num">04</div><div class="value-title">Timely Delivery</div><div class="value-desc">We respect our clients' time and commitments, ensuring disciplined planning, effective coordination, and on-schedule completion.</div></div>
+    <div class="value-card"><div class="value-num">05</div><div class="value-title">Safety &amp; Sustainability</div><div class="value-desc">We prioritize health, safety, and environmental responsibility in all our operations, protecting people, property, and the environment.</div></div>
+    <div class="value-card"><div class="value-num">06</div><div class="value-title">Continuous Improvement</div><div class="value-desc">We embrace learning, innovation, and improvement to stay aligned with evolving technologies, standards, and client expectations.</div></div>
+  </div>
+</section>
+<section id="services">
+  <div class="section-tag">What We Do</div>
+  <h2 class="section-title">Our Full Range of Services</h2>
+  <div class="divider"></div>
+  <p class="section-body">UFTC offers a comprehensive range of interior design and architectural services — from MEP and civil works to specialty finishes — all coordinated under one roof.</p>
+  <div class="services-grid">
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Civil Work</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Electrical &amp; Plumbing</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Painting</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Tile &amp; Marble Work</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Glass Partition</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Plastering</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Fitout Work</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Carpentry Work</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Gypsum &amp; GRC</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Stone Laying</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">ELV Work</div></div>
+    <div class="service-item"><div class="service-dot"></div><div class="service-name">Annual Maintenance</div></div>
+  </div>
+</section>
+<section class="projects-section" id="projects">
+  <div class="section-tag">Key Projects &amp; Achievements</div>
+  <h2 class="section-title">Flagship Projects Across Qatar</h2>
+  <div class="divider"></div>
+  <p class="section-body">These prestigious projects showcase our ability to handle high-profile, complex fitouts and construction projects with finesse and attention to detail.</p>
+  <div class="projects-grid">
+    <div class="project-card"><div class="project-location">Al Rayyan</div><div class="project-name">The Private Office of HH the Father Amir</div><div class="project-type">Government / Royal — Interior Fit-Out</div></div>
+    <div class="project-card"><div class="project-location">Al Gharaffa</div><div class="project-name">Shk Mohamed Faizal Al Thani Palace</div><div class="project-type">Residential Palace — Luxury Fit-Out</div></div>
+    <div class="project-card"><div class="project-location">West Bay</div><div class="project-name">QAFAC — Qatar Fuel Additives Company</div><div class="project-type">Corporate / Commercial — Interior Works</div></div>
+    <div class="project-card"><div class="project-location">West Bay</div><div class="project-name">General Authority of Customs Doha</div><div class="project-type">Government Authority — Fit-Out &amp; Finishing</div></div>
+    <div class="project-card"><div class="project-location">Al Khor</div><div class="project-name">Hassan Al Mohannadi Palace</div><div class="project-type">Residential Palace — Fit-Out Works</div></div>
+    <div class="project-card"><div class="project-location">Al Wakra</div><div class="project-name">Shk Ghanim Al Thani Palace</div><div class="project-type">Residential Palace — Luxury Interiors</div></div>
+    <div class="project-card"><div class="project-location">DFC, Pearl Qatar &amp; Gewan Island</div><div class="project-name">MADO Turkey Restaurant Chains</div><div class="project-type">Hospitality — Multi-Location F&amp;B Fit-Out</div></div>
+    <div class="project-card"><div class="project-location">Gewan Island</div><div class="project-name">HNS Spa</div><div class="project-type">Wellness &amp; Hospitality — Interior Fit-Out</div></div>
+    <div class="project-card"><div class="project-location">Al Shahaniya</div><div class="project-name">Sheikh Faisal Bin Qassim Al Thani Museum</div><div class="project-type">Cultural Institution — Interior &amp; Fit-Out</div></div>
+  </div>
+</section>
+<section class="contact-section" id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Let's Build Something Remarkable Together</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info-block"><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:info@uftcqa.com">info@uftcqa.com</a></div></div>
+      <div class="contact-info-block"><div class="contact-label">Phone</div><div class="contact-value">+974 6626 6368 | +974 6688 4629</div></div>
+      <div class="contact-info-block"><div class="contact-label">Based In</div><div class="contact-value">Doha, Qatar</div></div>
+      <div class="contact-info-block"><div class="contact-label">Services</div><div class="contact-value">Interior Design, Fit-Out, MEP, Civil Works &amp; Maintenance</div></div>
+    </div>
+    <div>
+      <div class="contact-motto">"Engineering Your Dreams Into Reality"<br><br>— Urban Fitout Trading &amp; Contracting</div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="footer-logo">UFTC</div>
+  <div class="footer-copy">&copy; 2025 Urban Fitout Trading &amp; Contracting. All rights reserved.</div>
+</footer>
+<script>
+  document.querySelectorAll('.nav-links a').forEach(function(link) {
+    link.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
+  });
+</script>
+</body>
+</html>
